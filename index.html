@@ -1,1 +1,1335 @@
-rocket coming soon...
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROCKET | The Next Moonshot — Ethereum Memecoin</title>
+    <meta name="description" content="ROCKET is the most explosive memecoin on Ethereum. Zero taxes, locked liquidity, renounced contract. Strap in — the countdown has started.">
+    <link rel="icon" href="https://i.postimg.cc/3wDCgFW2/rocket_logo.webp" type="image/webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================
+           DESIGN TOKENS
+        ============================ */
+        :root {
+            /* Space palette */
+            --space-0: #000000;
+            --space-1: #020818;
+            --space-2: #050d2e;
+            --space-3: #0a1540;
+
+            /* Section accents */
+            --gold:       #FFD700;
+            --gold-warm:  #FF8C00;
+            --gold-glow:  rgba(255, 215, 0, 0.30);
+            --gold-glow2: rgba(0, 100, 255, 0.15);
+
+            --cyan:       #00E5FF;
+            --cyan-dim:   rgba(0, 229, 255, 0.18);
+            --cyan-glow:  rgba(0, 229, 255, 0.30);
+
+            --ice:        #4FC3F7;
+            --ice-dim:    rgba(79, 195, 247, 0.18);
+            --ice-glow:   rgba(79, 195, 247, 0.30);
+
+            /* Glass */
+            --glass-bg:      rgba(255, 255, 255, 0.04);
+            --glass-border:  rgba(255, 255, 255, 0.08);
+            --glass-blur:    blur(18px);
+
+            /* Text */
+            --text-primary:   rgba(255, 255, 255, 0.95);
+            --text-secondary: rgba(255, 255, 255, 0.65);
+            --text-muted:     rgba(255, 255, 255, 0.38);
+
+            /* Fonts */
+            --font-display: 'Orbitron', sans-serif;
+            --font-body:    'Exo 2', sans-serif;
+        }
+
+        /* ============================
+           RESET & BASE
+        ============================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+
+        body {
+            background-color: var(--space-1);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-weight: 400;
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        /* ============================
+           DEEP SPACE BACKGROUND
+        ============================ */
+        #starfield {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* Layered radial gradient atmosphere */
+        .space-atmosphere {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 10%, rgba(5, 13, 46, 0.85) 0%, transparent 70%),
+                radial-gradient(ellipse 70% 50% at 80% 80%, rgba(2, 8, 24, 0.90) 0%, transparent 70%),
+                radial-gradient(ellipse 100% 100% at 50% 50%, rgba(10, 21, 64, 0.60) 0%, transparent 100%);
+        }
+
+        /* ============================
+           TYPOGRAPHY UTILITIES
+        ============================ */
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            line-height: 1.1;
+        }
+
+        .gradient-text-gold {
+            background: linear-gradient(135deg, #fff 0%, var(--gold) 45%, var(--gold-warm) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-cyan {
+            background: linear-gradient(135deg, #fff 0%, var(--cyan) 60%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-ice {
+            background: linear-gradient(135deg, #fff 0%, var(--ice) 60%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ============================
+           GLASSMORPHISM CARD BASE
+        ============================ */
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle inner shimmer */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* ============================
+           HEADER / NAV
+        ============================ */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 14px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(2, 8, 24, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.12);
+            z-index: 200;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-container img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            box-shadow: 0 0 18px var(--gold-glow), 0 0 40px var(--gold-glow2);
+            transition: box-shadow 0.3s;
+        }
+
+        .logo-container:hover img {
+            box-shadow: 0 0 28px rgba(255,215,0,0.55), 0 0 60px var(--gold-glow2);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.15em;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            transition: color 0.25s, text-shadow 0.25s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+            text-shadow: 0 0 12px rgba(255,215,0,0.45);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid rgba(255,215,0,0.3);
+            color: var(--gold);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .mobile-menu-btn:hover {
+            background: rgba(255,215,0,0.1);
+        }
+
+        /* ============================
+           BUTTONS — GLASS PILL STYLE
+        ============================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 36px;
+            border-radius: 100px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* SVG icons inside buttons */
+        .btn svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            display: block;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover::after { opacity: 1; }
+        .btn:hover { transform: translateY(-2px); }
+
+        /* PRIMARY — ignition burst */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-warm) 0%, var(--gold) 100%);
+            color: #020818;
+            box-shadow:
+                0 0 24px rgba(255,200,0,0.40),
+                0 0 60px rgba(255,140,0,0.18),
+                inset 0 1px 0 rgba(255,255,255,0.28);
+            animation: ignition-pulse 3s ease-in-out infinite;
+        }
+
+        .btn-primary:hover {
+            box-shadow:
+                0 0 36px rgba(255,200,0,0.60),
+                0 0 80px rgba(255,140,0,0.28),
+                inset 0 1px 0 rgba(255,255,255,0.28);
+        }
+
+        @keyframes ignition-pulse {
+            0%, 100% { box-shadow: 0 0 24px rgba(255,200,0,0.40), 0 0 60px rgba(255,140,0,0.18), inset 0 1px 0 rgba(255,255,255,0.28); }
+            50%       { box-shadow: 0 0 40px rgba(255,200,0,0.65), 0 0 90px rgba(255,140,0,0.30), inset 0 1px 0 rgba(255,255,255,0.28); }
+        }
+
+        /* SECONDARY — glass outline */
+        .btn-secondary {
+            background: rgba(255,255,255,0.04);
+            color: var(--gold);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            box-shadow:
+                0 0 12px rgba(255,215,0,0.12),
+                inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(255,215,0,0.65);
+            box-shadow:
+                0 0 24px rgba(255,215,0,0.28),
+                inset 0 1px 0 rgba(255,255,255,0.12);
+        }
+
+        /* ============================
+           SECTION BASE
+        ============================ */
+        section {
+            padding: 120px 6% 80px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .section-label {
+            font-family: var(--font-display);
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            opacity: 0.65;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            margin-bottom: 56px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            border-radius: 2px;
+        }
+
+        /* ============================
+           HERO SECTION
+        ============================ */
+        #hero {
+            text-align: center;
+            padding-top: 90px;
+            gap: 0;
+            background: none;
+        }
+
+        /* Hero ambient glow orb */
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(700px, 100vw);
+            height: min(700px, 100vw);
+            background: radial-gradient(ellipse, rgba(255,200,0,0.07) 0%, rgba(0,100,255,0.04) 40%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #hero > * { position: relative; z-index: 1; }
+
+        .hero-img {
+            width: 100%;
+            max-width: 350px;
+            margin-bottom: 24px;
+            filter:
+                drop-shadow(0 0 30px rgba(255, 215, 0, 0.35))
+                drop-shadow(0 0 80px rgba(0, 120, 255, 0.12));
+            animation: float 7s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%   { transform: translateY(0px) rotate(0deg); }
+            50%  { transform: translateY(-22px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .hero-eyebrow {
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            letter-spacing: 0.35em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        .hero-title {
+            font-size: clamp(4rem, 14vw, 8rem);
+            font-weight: 900;
+            margin-bottom: 18px;
+            filter: drop-shadow(0 0 40px rgba(255,215,0,0.25)) drop-shadow(0 0 80px rgba(0,80,255,0.10));
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            font-weight: 300;
+            margin-bottom: 44px;
+            color: var(--text-secondary);
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-val {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-shadow: 0 0 14px rgba(255,215,0,0.35);
+        }
+
+        .hero-stat-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ============================
+           MISSION BRIEFING (ABOUT)
+        ============================ */
+        #about {
+            background: linear-gradient(180deg, transparent 0%, rgba(0,229,255,0.02) 50%, transparent 100%);
+        }
+
+        #about .section-label { color: var(--cyan); }
+
+        #about .section-title::after {
+            background: linear-gradient(90deg, var(--cyan), transparent);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .about-card {
+            padding: 36px 32px;
+            border-color: var(--cyan-dim);
+        }
+
+        .about-card:hover {
+            border-color: rgba(0,229,255,0.30);
+            box-shadow:
+                0 0 24px rgba(0,229,255,0.12),
+                0 0 60px rgba(0,80,255,0.08);
+        }
+
+        .about-card-icon {
+            font-size: 2rem;
+            margin-bottom: 18px;
+            display: block;
+        }
+
+        .about-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--cyan);
+            margin-bottom: 12px;
+            letter-spacing: 0.08em;
+            text-shadow: 0 0 14px rgba(0,229,255,0.25);
+        }
+
+        .about-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        /* ============================
+           TOKENOMICS SECTION
+        ============================ */
+        #tokenomics {
+            background: linear-gradient(180deg, transparent 0%, rgba(255,140,0,0.025) 50%, transparent 100%);
+        }
+
+        #tokenomics .section-label { color: var(--gold-warm); }
+
+        #tokenomics .section-title::after {
+            background: linear-gradient(90deg, var(--gold-warm), var(--gold));
+        }
+
+        .tokenomics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .token-card {
+            text-align: center;
+            padding: 44px 28px;
+            border-color: rgba(255, 140, 0, 0.12);
+        }
+
+        .token-card:hover {
+            border-color: rgba(255, 200, 0, 0.35);
+            box-shadow:
+                0 0 28px rgba(255,140,0,0.18),
+                0 0 70px rgba(255,200,0,0.08);
+        }
+
+        .token-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            filter: drop-shadow(0 0 10px rgba(255,200,0,0.35));
+        }
+
+        .token-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .token-val {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold-warm) 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 12px rgba(255,180,0,0.20));
+        }
+
+        .token-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ============================
+           HOW TO BUY SECTION
+        ============================ */
+        #how-to-buy {
+            background: linear-gradient(180deg, transparent 0%, rgba(79,195,247,0.025) 50%, transparent 100%);
+        }
+
+        #how-to-buy .section-label { color: var(--ice); }
+
+        #how-to-buy .section-title::after {
+            background: linear-gradient(90deg, var(--ice), transparent);
+        }
+
+        .steps-container {
+            max-width: 780px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 28px;
+            padding: 30px 36px;
+            border-color: var(--ice-dim);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .step-card:hover {
+            transform: translateY(-4px) translateX(4px);
+            border-color: rgba(79,195,247,0.30);
+            box-shadow:
+                0 0 24px rgba(79,195,247,0.14),
+                0 0 60px rgba(0,100,200,0.08);
+        }
+
+        .step-number {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--ice) 0%, rgba(79,195,247,0.4) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            min-width: 85px;
+            flex-shrink: 0;
+            line-height: 1;
+            text-shadow: none;
+            filter: drop-shadow(0 0 10px rgba(79,195,247,0.30));
+        }
+
+        .step-text h3 {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--ice);
+            margin-bottom: 8px;
+            letter-spacing: 0.08em;
+            text-shadow: 0 0 14px rgba(79,195,247,0.30);
+        }
+
+        .step-text p {
+            color: var(--text-secondary);
+            font-size: 0.93rem;
+            font-weight: 300;
+        }
+
+        /* ============================
+           CONTRACT ADDRESS SECTION
+        ============================ */
+        #ca {
+            background: linear-gradient(180deg, transparent 0%, rgba(255, 215, 0, 0.025) 50%, transparent 100%);
+        }
+
+        #ca .section-label { color: var(--gold); }
+
+        #ca .section-title::after {
+            background: linear-gradient(90deg, var(--gold), var(--gold-warm));
+        }
+
+        .ca-wrapper {
+            max-width: 800px;
+            width: 100%;
+            padding: 48px 44px;
+            border-color: rgba(255, 215, 0, 0.14);
+            text-align: center;
+        }
+
+        .ca-wrapper:hover {
+            border-color: rgba(255,215,0,0.30);
+            box-shadow:
+                0 0 30px rgba(255,200,0,0.14),
+                0 0 70px rgba(0,80,255,0.07);
+        }
+
+        .ca-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+            font-weight: 300;
+        }
+
+        .ca-box {
+            display: flex;
+            align-items: stretch;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255,215,0,0.25);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5), 0 0 40px rgba(255,200,0,0.04);
+        }
+
+        .ca-input {
+            flex-grow: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            padding: 20px 22px;
+            text-align: center;
+            outline: none;
+            letter-spacing: 0.04em;
+        }
+
+        .ca-copy-btn {
+            background: linear-gradient(135deg, var(--gold-warm) 0%, var(--gold) 100%);
+            border: none;
+            padding: 0 28px;
+            color: #020818;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: opacity 0.25s, box-shadow 0.25s;
+            white-space: nowrap;
+        }
+
+        .ca-copy-btn:hover {
+            opacity: 0.88;
+            box-shadow: 0 0 20px rgba(255,200,0,0.40);
+        }
+
+        .copy-msg {
+            margin-top: 16px;
+            color: #4ade80;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            opacity: 0;
+            transition: opacity 0.3s;
+            min-height: 22px;
+        }
+
+        .copy-msg.show { opacity: 1; }
+
+        /* ============================
+           FOOTER
+        ============================ */
+        footer {
+            background: linear-gradient(180deg, transparent 0%, rgba(2, 8, 24, 0.98) 40%);
+            padding: 70px 6% 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 215, 0, 0.10);
+            position: relative;
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .footer-tagline {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 0.20em;
+            text-transform: uppercase;
+            margin-bottom: 36px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            color: var(--gold);
+            border: 1px solid rgba(255, 215, 0, 0.22);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+        }
+
+        .social-links a:hover {
+            background: rgba(255,215,0,0.14);
+            border-color: rgba(255,215,0,0.55);
+            transform: translateY(-4px);
+            box-shadow:
+                0 0 20px rgba(255,200,0,0.28),
+                inset 0 1px 0 rgba(255,255,255,0.12);
+        }
+
+        .social-links svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .footer-cta {
+            margin-bottom: 40px;
+        }
+
+        .footer-cta p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .divider {
+            width: 120px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.3), transparent);
+            margin: 30px auto;
+        }
+
+        .disclaimer {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 20px;
+            line-height: 1.7;
+        }
+
+        .footer-copyright {
+            color: rgba(255,255,255,0.18);
+            font-size: 0.75rem;
+            letter-spacing: 0.06em;
+        }
+
+        /* ============================
+           SCROLL REVEAL UTILITY
+        ============================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================
+           RESPONSIVE
+        ============================ */
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(2, 8, 24, 0.97);
+                flex-direction: column;
+                padding: 24px 0;
+                gap: 18px;
+                text-align: center;
+                border-bottom: 1px solid rgba(255,215,0,0.12);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path 0.35s ease;
+                backdrop-filter: blur(20px);
+            }
+
+            nav ul.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+
+            /* Push hamburger flush to the right edge */
+            .mobile-menu-btn {
+                margin-left: auto;
+                order: 2;
+            }
+
+            nav {
+                order: 3;
+                width: 0;
+            }
+
+            section { padding: 100px 5% 60px; }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+                gap: 14px;
+                width: 100%;
+                padding: 0 16px;
+            }
+
+            .hero-cta .btn {
+                width: 100%;
+                max-width: 320px;
+                justify-content: center;
+            }
+
+            .hero-stats { gap: 20px; flex-wrap: wrap; justify-content: center; }
+
+            .about-grid { grid-template-columns: 1fr; }
+
+            .ca-box { flex-direction: column; }
+            .ca-copy-btn { padding: 16px; }
+            .ca-input { font-size: 0.8rem; word-break: break-all; }
+            .ca-wrapper { padding: 32px 24px; }
+
+            .step-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 28px 24px;
+            }
+
+            .tokenomics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .social-links { flex-wrap: wrap; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Starfield Canvas -->
+    <canvas id="starfield"></canvas>
+    <!-- Atmospheric gradient overlay -->
+    <div class="space-atmosphere"></div>
+
+    <!-- ==================== HEADER ==================== -->
+    <header>
+        <a href="#" class="logo-container">
+            <img src="https://i.postimg.cc/3wDCgFW2/rocket_logo.webp" alt="ROCKET Logo"
+                 onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNmZmQ3MDAiLz48L3N2Zz4='">
+            <span class="logo-text">ROCKET</span>
+        </a>
+        <button class="mobile-menu-btn" onclick="toggleMenu()" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="#about"      onclick="closeMenu()">Mission</a></li>
+                <li><a href="#tokenomics" onclick="closeMenu()">Tokenomics</a></li>
+                <li><a href="#how-to-buy" onclick="closeMenu()">How to Buy</a></li>
+                <li><a href="#ca"         onclick="closeMenu()">Contract</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ==================== HERO ==================== -->
+        <section id="hero">
+            <p class="hero-eyebrow">Ethereum · 2026</p>
+            <img src="https://i.postimg.cc/KzS7Q3g3/rocket_hero.webp" alt="ROCKET Mascot" class="hero-img"
+                 onerror="this.style.display='none'">
+            <h1 class="hero-title gradient-text-gold">ROCKET</h1>
+            <p class="hero-subtitle">The ultimate memecoin fueling the next big expedition. Strap in — the countdown has started.</p>
+            <div class="hero-cta">
+                <a href="#how-to-buy" id="buy-now-btn" class="btn btn-primary">🚀 Buy Now</a>
+                <a href="https://dexscreener.com/ethereum/0x53bd8cdba7d99980e55495fc3e368f1d024d412b" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <svg viewBox="0 0 252 300" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M151.818 106.866c9.177-4.576 20.854-11.312 32.545-20.541 2.465 5.119 2.735 9.586 1.465 13.193-.9 2.542-2.596 4.753-4.826 6.512-2.415 1.901-5.431 3.285-8.765 4.033-6.326 1.425-13.712.593-20.419-3.197m1.591 46.886l12.148 7.017c-24.804 13.902-31.547 39.716-39.557 64.859-8.009-25.143-14.753-50.957-39.556-64.859l12.148-7.017a5.95 5.95 0 003.84-5.845c-1.113-23.547 5.245-33.96 13.821-40.498 3.076-2.342 6.434-3.518 9.747-3.518s6.671 1.176 9.748 3.518c8.576 6.538 14.934 16.951 13.821 40.498a5.95 5.95 0 003.84 5.845zM126 0c14.042.377 28.119 3.103 40.336 8.406 8.46 3.677 16.354 8.534 23.502 14.342 3.228 2.622 5.886 5.155 8.814 8.071 7.897.273 19.438-8.5 24.796-16.709-9.221 30.23-51.299 65.929-80.43 79.589-.012-.005-.02-.012-.029-.018-5.228-3.992-11.108-5.988-16.989-5.988s-11.76 1.996-16.988 5.988c-.009.005-.017.014-.029.018-29.132-13.66-71.209-49.359-80.43-79.589 5.357 8.209 16.898 16.982 24.795 16.709 2.929-2.915 5.587-5.449 8.814-8.071C69.31 16.94 77.204 12.083 85.664 8.406 97.882 3.103 111.959.377 126 0m-25.818 106.866c-9.176-4.576-20.854-11.312-32.544-20.541-2.465 5.119-2.735 9.586-1.466 13.193.901 2.542 2.597 4.753 4.826 6.512 2.416 1.901 5.432 3.285 8.766 4.033 6.326 1.425 13.711.593 20.418-3.197"/><path d="M197.167 75.016c6.436-6.495 12.107-13.684 16.667-20.099l2.316 4.359c7.456 14.917 11.33 29.774 11.33 46.494l-.016 26.532.14 13.754c.54 33.766 7.846 67.929 24.396 99.193l-34.627-27.922-24.501 39.759-25.74-24.231L126 299.604l-41.132-66.748-25.739 24.231-24.501-39.759L0 245.25c16.55-31.264 23.856-65.427 24.397-99.193l.14-13.754-.016-26.532c0-16.721 3.873-31.578 11.331-46.494l2.315-4.359c4.56 6.415 10.23 13.603 16.667 20.099l-2.01 4.175c-3.905 8.109-5.198 17.176-2.156 25.799 1.961 5.554 5.54 10.317 10.154 13.953 4.48 3.531 9.782 5.911 15.333 7.161 3.616.814 7.3 1.149 10.96 1.035-.854 4.841-1.227 9.862-1.251 14.978L53.2 160.984l25.206 14.129a41.926 41.926 0 015.734 3.869c20.781 18.658 33.275 73.855 41.861 100.816 8.587-26.961 21.08-82.158 41.862-100.816a41.865 41.865 0 015.734-3.869l25.206-14.129-32.665-18.866c-.024-5.116-.397-10.137-1.251-14.978 3.66.114 7.344-.221 10.96-1.035 5.551-1.25 10.854-3.63 15.333-7.161 4.613-3.636 8.193-8.399 10.153-13.953 3.043-8.623 1.749-17.689-2.155-25.799l-2.01-4.175z"/></svg>
+                    DexScreener
+                </a>
+                <a href="https://www.dextools.io/app/en/ether/pair-explorer/0x53bd8cdba7d99980e55495fc3e368f1d024d412b" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <svg viewBox="0 -.058 754.779 867.058" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="m280.395 49.025c-51.649 26.905-93.905 49.672-93.896 50.598.023 2.39 123.959 65.156 128.358 65.003 2.001-.067 16.517-6.749 32.256-14.847l28.621-14.721 31.258 16.067 31.256 16.07 51.188-23.001c77.13-34.659 85.141-38.457 83.885-39.733-1.666-1.693-29.331-16.555-104.388-56.07-36.274-19.098-71.481-37.823-78.24-41.612-6.758-3.789-13.21-6.837-14.337-6.778s-44.311 22.12-95.961 49.024zm-226.532 117.306-53.766 27.772v121.886c0 67.038.706 121.885 1.572 121.885.863 0 27.316-11.467 58.783-25.482l57.213-25.482v-128.476l27.958 15.232a33224.294 33224.294 0 0 0 64.671 35.109l36.712 19.877 16.336-7.387a3822.03 3822.03 0 0 0 30.674-14.056c7.885-3.672 27.241-12.39 43.012-19.377 15.771-6.99 30.37-14.019 32.44-15.621 2.75-2.128-30.782-20.658-124.025-68.54-70.285-36.093-130.046-65.509-132.802-65.368s-29.206 12.752-58.778 28.028zm529.148 7.799c-36.618 16.531-66.604 30.717-66.638 31.526-.032.808 19.926 12.675 44.354 26.367 24.426 13.695 44.412 25.632 44.412 26.531 0 .897-21.615 11.37-48.03 23.278-26.419 11.905-93.194 42.061-148.393 67.014l-184.954 83.602c-46.525 21.032-88.462 39.989-93.193 42.132-95.03 43.019-121.15 54.956-124.737 57.005-3.607 2.063-4.424 14.048-5.066 74.201l-.766 71.744 48.08 24.498 48.079 24.497 66.669-30.088c36.669-16.547 66.669-30.953 66.669-32.014 0-1.058-6.776-5.473-15.054-9.815-8.282-4.342-25.378-13.954-37.995-21.364-12.616-7.411-25.196-14.21-27.958-15.112-2.761-.899-4.98-2.472-4.935-3.498.046-1.023 29.404-14.968 65.236-30.991 69.597-31.117 122.858-55.1 237.202-106.809a305577.39 305577.39 0 0 1 153.411-69.31c44.948-20.288 97.208-43.983 116.134-52.655l34.41-15.767.765-72.561.769-72.558-48.765-25.03c-26.822-13.765-49.748-24.994-50.95-24.953-1.201.038-32.141 13.595-68.756 30.13zm153.872 261.772c-7.186 3.51-21.38 10.082-31.542 14.603s-29.446 13.222-42.852 19.339l-24.374 11.117-.556 63.702c-.307 35.035-1.597 63.545-2.867 63.36-2.885-.429-48.567-23.857-94.487-48.463-33.143-17.757-35.225-18.463-43.013-14.606-4.502 2.231-31.413 14.3-59.801 26.825-28.389 12.523-52.541 23.587-53.677 24.589-1.133 1 56.002 31.967 126.97 68.819l129.029 67.003 55.119-28.513c30.312-15.68 56.088-29.983 57.275-31.782 2.672-4.045 2.443-242.93-.232-242.607-1.058.127-7.806 3.104-14.992 6.614zm-305.227 280.391a25013.26 25013.26 0 0 0 -28.675 12.349c-28.856 12.484-23.201 12.898-57.531-4.192-22.865-11.382-32.721-14.894-36.999-13.189-3.209 1.278-30.826 13.703-61.376 27.61-30.548 13.907-56.602 25.285-57.898 25.285-12.817 0 8.491 12.731 90.714 54.207l96.428 48.637 40.572-20.03c22.315-11.017 67.323-33.078 100.021-49.024 32.695-15.95 59.042-29.413 58.549-29.921-.497-.506-27.893-14.574-60.883-31.262l-59.982-30.338z" fill-rule="evenodd"/></svg>
+                    DexTools
+                </a>
+                <a href="https://app.uniswap.org/#/swap?outputCurrency=0xb735F607529dFE7810f25dd83982D9AC529b07dA" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <svg viewBox="0 0 641 640" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M224.534 123.226C218.692 122.32 218.445 122.213 221.195 121.791C226.464 120.98 238.905 122.085 247.479 124.123C267.494 128.881 285.707 141.069 305.148 162.714L310.313 168.465L317.701 167.277C348.828 162.275 380.493 166.25 406.978 178.485C414.264 181.851 425.752 188.552 427.187 190.274C427.645 190.822 428.485 194.355 429.053 198.124C431.02 211.164 430.036 221.16 426.047 228.625C423.877 232.688 423.756 233.975 425.215 237.452C426.38 240.227 429.627 242.28 432.843 242.276C439.425 242.267 446.509 231.627 449.791 216.823L451.095 210.943L453.678 213.868C467.846 229.92 478.974 251.811 480.885 267.393L479.002 267.762C474.903 261.407 470.785 257.08 465.512 253.591C456.006 247.301 445.955 245.161 419.337 243.758C395.296 242.491 381.69 240.438 368.198 236.038C345.244 228.554 333.672 218.587 306.405 182.812C294.294 166.923 286.808 158.131 279.362 151.051C262.442 134.964 245.816 126.527 224.534 123.226Z"/><path d="M432.61 158.704C433.215 148.057 434.659 141.033 437.562 134.62C438.711 132.081 439.788 130.003 439.954 130.003C440.12 130.003 439.621 131.877 438.844 134.167C436.733 140.392 436.387 148.905 437.84 158.811C439.686 171.379 440.735 173.192 454.019 186.769C460.25 193.137 467.497 201.168 470.124 204.616L474.901 210.886L470.124 206.405C464.282 200.926 450.847 190.24 447.879 188.712C445.89 187.688 445.594 187.705 444.366 188.927C443.235 190.053 442.997 191.744 442.84 199.741C442.596 212.204 440.897 220.204 436.797 228.203C434.58 232.529 434.23 231.606 436.237 226.723C437.735 223.077 437.887 221.474 437.876 209.408C437.853 185.167 434.975 179.339 418.097 169.355C413.821 166.826 406.776 163.178 402.442 161.249C398.107 159.32 394.664 157.639 394.789 157.514C395.267 157.038 411.727 161.842 418.352 164.39C428.206 168.181 429.833 168.672 431.03 168.215C431.832 167.909 432.22 165.572 432.61 158.704Z"/><path d="M418.223 321.707C362.793 299.389 343.271 280.017 343.271 247.331C343.271 242.521 343.437 238.585 343.638 238.585C343.84 238.585 345.985 240.173 348.404 242.113C359.644 251.128 372.231 254.979 407.076 260.062C427.58 263.054 439.119 265.47 449.763 269C483.595 280.22 504.527 302.99 509.518 334.004C510.969 343.016 510.118 359.915 507.766 368.822C505.91 375.857 500.245 388.537 498.742 389.023C498.325 389.158 497.917 387.562 497.81 385.389C497.24 373.744 491.355 362.406 481.472 353.913C470.235 344.257 455.137 336.569 418.223 321.707Z"/><path d="M404.719 376.105C397.355 360.273 395.664 344.988 399.698 330.732C400.13 329.209 400.824 327.962 401.242 327.962C401.659 327.962 403.397 328.902 405.103 330.05C408.497 332.335 415.303 336.182 433.437 346.069C456.065 358.406 468.966 367.959 477.74 378.873C485.423 388.432 490.178 399.318 492.467 412.593C493.762 420.113 493.003 438.206 491.074 445.778C484.99 469.653 470.85 488.406 450.682 499.349C447.727 500.952 445.075 502.269 444.788 502.275C444.501 502.28 445.577 499.543 447.18 496.191C453.965 482.009 454.737 468.214 449.608 452.859C446.467 443.457 440.064 431.985 427.135 412.596C412.103 390.054 408.417 384.054 404.719 376.105Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M49.6202 12.0031C114.678 90.9638 214.977 213.901 219.957 220.784C224.068 226.467 222.521 231.576 215.478 235.58C211.561 237.807 203.508 240.063 199.476 240.063C194.916 240.063 189.779 237.867 186.038 234.318C183.393 231.81 172.721 215.874 148.084 177.646C129.233 148.396 113.457 124.131 113.027 123.725C112.032 122.785 112.049 122.817 146.162 183.854C167.582 222.181 174.813 235.731 174.813 237.543C174.813 241.229 173.808 243.166 169.261 248.238C161.681 256.694 158.293 266.195 155.847 285.859C153.104 307.902 145.394 323.473 124.026 350.122C111.518 365.722 109.471 368.581 106.315 374.869C102.339 382.786 101.246 387.221 100.803 397.219C100.335 407.79 101.247 414.619 104.477 424.726C107.304 433.575 110.255 439.417 117.8 451.104C124.311 461.188 128.061 468.683 128.061 471.614C128.061 473.947 128.506 473.95 138.596 471.672C162.741 466.219 182.348 456.629 193.375 444.877C200.199 437.603 201.801 433.586 201.853 423.618C201.887 417.098 201.658 415.733 199.896 411.982C197.027 405.877 191.804 400.801 180.292 392.932C165.209 382.621 158.767 374.32 156.987 362.904C155.527 353.537 157.221 346.928 165.565 329.44C174.202 311.338 176.342 303.624 177.79 285.378C178.725 273.589 180.02 268.94 183.407 265.209C186.939 261.317 190.119 260 198.861 258.805C213.113 256.858 222.188 253.171 229.648 246.297C236.119 240.334 238.827 234.588 239.243 225.938L239.558 219.382L235.942 215.166C222.846 199.896 40.85 0 40.044 0C39.8719 0 44.1813 5.40178 49.6202 12.0031ZM135.412 409.18C138.373 403.937 136.8 397.195 131.847 393.902C127.167 390.79 119.897 392.256 119.897 396.311C119.897 397.548 120.582 398.449 122.124 399.243C124.72 400.579 124.909 402.081 122.866 405.152C120.797 408.262 120.964 410.996 123.337 412.854C127.162 415.849 132.576 414.202 135.412 409.18Z"/><path d="M248.552 262.244C241.862 264.299 235.358 271.39 233.344 278.826C232.116 283.362 232.813 291.319 234.653 293.776C237.625 297.745 240.499 298.791 248.282 298.736C263.518 298.63 276.764 292.095 278.304 283.925C279.567 277.229 273.749 267.948 265.736 263.874C261.601 261.772 252.807 260.938 248.552 262.244ZM266.364 276.172C268.714 272.834 267.686 269.225 263.69 266.785C256.08 262.138 244.571 265.983 244.571 273.173C244.571 276.752 250.572 280.656 256.074 280.656C259.735 280.656 264.746 278.473 266.364 276.172Z"/></svg>
+                    Uniswap
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-val">100M</div>
+                    <div class="hero-stat-label">Total Supply</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-val">0%</div>
+                    <div class="hero-stat-label">Tax</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-val">BURNT</div>
+                    <div class="hero-stat-label">Liquidity</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MISSION BRIEFING ==================== -->
+        <section id="about">
+            <p class="section-label reveal" style="color:var(--cyan)">// Mission Briefing</p>
+            <h2 class="section-title gradient-text-cyan reveal">About ROCKET</h2>
+
+            <div class="about-grid">
+                <div class="glass-card about-card reveal">
+                    <span class="about-card-icon">🌌</span>
+                    <h3>Born in the Cosmos</h3>
+                    <p>Welcome aboard the most explosive launch in the Ethereum galaxy. ROCKET isn't just another memecoin floating in the void — it's a meticulously crafted vessel designed for one thing: reaching new frontiers.</p>
+                </div>
+                <div class="glass-card about-card reveal" style="transition-delay: 0.12s">
+                    <span class="about-card-icon">🔒</span>
+                    <h3>Totally Unruggable</h3>
+                    <p>Born from the deepest cosmos of internet culture, ROCKET combines astronomical vibes with a rock-solid foundation. Community-driven, stealth-launched, and built to last.</p>
+                </div>
+                <div class="glass-card about-card reveal" style="transition-delay: 0.24s">
+                    <span class="about-card-icon">⚡</span>
+                    <h3>Pure Velocity</h3>
+                    <p>No presale. No team tokens. No tricks. Just pure, unadulterated momentum. Zero taxes means every trade is at full throttle. Are you ready to leave orbit?</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TOKENOMICS ==================== -->
+        <section id="tokenomics">
+            <p class="section-label reveal" style="color:var(--gold-warm)">// On-Chain Data</p>
+            <h2 class="section-title gradient-text-gold reveal">Tokenomics</h2>
+
+            <div class="tokenomics-grid">
+                <!-- Total Supply -->
+                <div class="glass-card token-card reveal">
+                    <div class="token-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                            <path d="M3 5v4c0 1.657 4.03 3 9 3s9-1.343 9-3V5"/>
+                            <path d="M3 9v4c0 1.657 4.03 3 9 3s9-1.343 9-3V9"/>
+                            <path d="M3 13v4c0 1.657 4.03 3 9 3s9-1.343 9-3v-4"/>
+                        </svg>
+                    </div>
+                    <div class="token-val">100M</div>
+                    <div class="token-label">Total Supply</div>
+                </div>
+                <!-- Buy & Sell Tax -->
+                <div class="glass-card token-card reveal" style="transition-delay: 0.10s">
+                    <div class="token-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div class="token-val">0%</div>
+                    <div class="token-label">Buy &amp; Sell Tax</div>
+                </div>
+                <!-- Liquidity Pool -->
+                <div class="glass-card token-card reveal" style="transition-delay: 0.20s">
+                    <div class="token-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2c0 0-6 5.686-6 10a6 6 0 0012 0c0-4.314-6-10-6-10z"/>
+                            <path d="M12 12c0 0-3 2.5-3 4a3 3 0 006 0c0-1.5-3-4-3-4z" fill="currentColor" opacity="0.4"/>
+                        </svg>
+                    </div>
+                    <div class="token-val">BURNT</div>
+                    <div class="token-label">Liquidity Pool</div>
+                </div>
+                <!-- Contract Ownership -->
+                <div class="glass-card token-card reveal" style="transition-delay: 0.30s">
+                    <div class="token-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <div class="token-val">RENOUNCED</div>
+                    <div class="token-label">Contract Ownership</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HOW TO BUY ==================== -->
+        <section id="how-to-buy">
+            <p class="section-label reveal" style="color:var(--ice)">// Launch Sequence</p>
+            <h2 class="section-title gradient-text-ice reveal">How to Buy</h2>
+
+            <div class="steps-container">
+                <div class="glass-card step-card reveal">
+                    <div class="step-number">01</div>
+                    <div class="step-text">
+                        <h3>Create a Wallet</h3>
+                        <p>Download MetaMask or your wallet of choice from the App Store or Google Play for free. Desktop users install the Chrome extension at metamask.io.</p>
+                    </div>
+                </div>
+                <div class="glass-card step-card reveal" style="transition-delay: 0.10s">
+                    <div class="step-number">02</div>
+                    <div class="step-text">
+                        <h3>Get Some ETH</h3>
+                        <p>Load your wallet with ETH. Buy directly on MetaMask, transfer from another wallet, or purchase on a centralized exchange and send it to your address.</p>
+                    </div>
+                </div>
+                <div class="glass-card step-card reveal" style="transition-delay: 0.20s">
+                    <div class="step-number">03</div>
+                    <div class="step-text">
+                        <h3>Go to Uniswap</h3>
+                        <p>Visit app.uniswap.org in Chrome or within your MetaMask browser. Connect your wallet, paste the $ROCKET contract address, and confirm the token.</p>
+                    </div>
+                </div>
+                <div class="glass-card step-card reveal" style="transition-delay: 0.30s">
+                    <div class="step-number">04</div>
+                    <div class="step-text">
+                        <h3>Swap ETH for $ROCKET</h3>
+                        <p>Execute the swap. Zero taxes — no extra slippage needed. During periods of high volatility a small buffer (1–2%) may help your trade go through.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTRACT ADDRESS ==================== -->
+        <section id="ca">
+            <p class="section-label reveal" style="color:var(--gold)">// Verified On-Chain</p>
+            <h2 class="section-title gradient-text-gold reveal">Contract Address</h2>
+
+            <div class="glass-card ca-wrapper reveal">
+                <p class="ca-subtitle">Verified on Etherscan. Always double-check the address before trading.</p>
+                <div class="ca-box">
+                    <input type="text" id="ca-input" class="ca-input"
+                           value="0xb735F607529dFE7810f25dd83982D9AC529b07dA" readonly>
+                    <button class="ca-copy-btn" id="copy-btn" onclick="copyCA()">Copy</button>
+                </div>
+                <div id="copy-msg" class="copy-msg">✓ Copied to clipboard!</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="footer-cta">
+            <div class="footer-logo">ROCKET</div>
+            <p class="footer-tagline">To the moon and beyond</p>
+            <p>Don't miss the launch. Join the community.</p>
+            <a href="#how-to-buy" class="btn btn-primary" style="margin-top: 4px">🚀 Get $ROCKET</a>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="social-links">
+            <!-- Twitter / X -->
+            <a href="#" target="_blank" rel="noopener" aria-label="Twitter">
+                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <!-- Telegram -->
+            <a href="#" target="_blank" rel="noopener" aria-label="Telegram">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+            </a>
+            <!-- Uniswap -->
+            <a href="https://app.uniswap.org/#/swap?outputCurrency=0xb735F607529dFE7810f25dd83982D9AC529b07dA" target="_blank" rel="noopener" aria-label="Uniswap" title="Uniswap">
+                <svg viewBox="0 0 641 640" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M224.534 123.226C218.692 122.32 218.445 122.213 221.195 121.791C226.464 120.98 238.905 122.085 247.479 124.123C267.494 128.881 285.707 141.069 305.148 162.714L310.313 168.465L317.701 167.277C348.828 162.275 380.493 166.25 406.978 178.485C414.264 181.851 425.752 188.552 427.187 190.274C427.645 190.822 428.485 194.355 429.053 198.124C431.02 211.164 430.036 221.16 426.047 228.625C423.877 232.688 423.756 233.975 425.215 237.452C426.38 240.227 429.627 242.28 432.843 242.276C439.425 242.267 446.509 231.627 449.791 216.823L451.095 210.943L453.678 213.868C467.846 229.92 478.974 251.811 480.885 267.393L481.383 271.455L481.383 271.455L479.002 267.762C474.903 261.407 470.785 257.08 465.512 253.591C456.006 247.301 445.955 245.161 419.337 243.758C395.296 242.491 381.69 240.438 368.198 236.038C345.244 228.554 333.672 218.587 306.405 182.812C294.294 166.923 286.808 158.131 279.362 151.051C262.442 134.964 245.816 126.527 224.534 123.226Z" />
+                    <path d="M432.61 158.704C433.215 148.057 434.659 141.033 437.562 134.62C438.711 132.081 439.788 130.003 439.954 130.003C440.12 130.003 439.621 131.877 438.844 134.167C436.733 140.392 436.387 148.905 437.84 158.811C439.686 171.379 440.735 173.192 454.019 186.769C460.25 193.137 467.497 201.168 470.124 204.616L474.901 210.886L470.124 206.405C464.282 200.926 450.847 190.24 447.879 188.712C445.89 187.688 445.594 187.705 444.366 188.927C443.235 190.053 442.997 191.744 442.84 199.741C442.596 212.204 440.897 220.204 436.797 228.203C434.58 232.529 434.23 231.606 436.237 226.723C437.735 223.077 437.887 221.474 437.876 209.408C437.853 185.167 434.975 179.339 418.097 169.355C413.821 166.826 406.776 163.178 402.442 161.249C398.107 159.32 394.664 157.639 394.789 157.514C395.267 157.038 411.727 161.842 418.352 164.39C428.206 168.181 429.833 168.672 431.03 168.215C431.832 167.909 432.22 165.572 432.61 158.704Z" />
+                    <path d="M235.883 200.175C224.022 183.846 216.684 158.809 218.272 140.093L218.764 134.301L221.463 134.794C226.534 135.719 235.275 138.973 239.369 141.459C250.602 148.281 255.465 157.263 260.413 180.328C261.862 187.083 263.763 194.728 264.638 197.317C266.047 201.483 271.369 211.214 275.696 217.534C278.813 222.085 276.743 224.242 269.853 223.62C259.331 222.67 245.078 212.834 235.883 200.175Z" />
+                    <path d="M418.223 321.707C362.793 299.389 343.271 280.017 343.271 247.331C343.271 242.521 343.437 238.585 343.638 238.585C343.84 238.585 345.985 240.173 348.404 242.113C359.644 251.128 372.231 254.979 407.076 260.062C427.58 263.054 439.119 265.47 449.763 269C483.595 280.22 504.527 302.99 509.518 334.004C510.969 343.016 510.118 359.915 507.766 368.822C505.91 375.857 500.245 388.537 498.742 389.023C498.325 389.158 497.917 387.562 497.81 385.389C497.24 373.744 491.355 362.406 481.472 353.913C470.235 344.257 455.137 336.569 418.223 321.707Z" />
+                    <path d="M379.31 330.978C378.615 326.846 377.411 321.568 376.633 319.25L375.219 315.036L377.846 317.985C381.481 322.065 384.354 327.287 386.789 334.241C388.647 339.549 388.856 341.127 388.842 349.753C388.828 358.221 388.596 359.996 386.88 364.773C384.174 372.307 380.816 377.649 375.181 383.383C365.056 393.688 352.038 399.393 333.253 401.76C329.987 402.171 320.47 402.864 312.103 403.299C291.016 404.395 277.138 406.661 264.668 411.04C262.875 411.67 261.274 412.052 261.112 411.89C260.607 411.388 269.098 406.326 276.111 402.948C285.999 398.185 295.842 395.586 317.897 391.913C328.792 390.098 340.043 387.897 342.9 387.021C369.88 378.749 383.748 357.402 379.31 330.978Z" />
+                    <path d="M404.719 376.105C397.355 360.273 395.664 344.988 399.698 330.732C400.13 329.209 400.824 327.962 401.242 327.962C401.659 327.962 403.397 328.902 405.103 330.05C408.497 332.335 415.303 336.182 433.437 346.069C456.065 358.406 468.966 367.959 477.74 378.873C485.423 388.432 490.178 399.318 492.467 412.593C493.762 420.113 493.003 438.206 491.074 445.778C484.99 469.653 470.85 488.406 450.682 499.349C447.727 500.952 445.075 502.269 444.788 502.275C444.501 502.28 445.577 499.543 447.18 496.191C453.965 482.009 454.737 468.214 449.608 452.859C446.467 443.457 440.064 431.985 427.135 412.596C412.103 390.054 408.417 384.054 404.719 376.105Z" />
+                    <path d="M196.519 461.525C217.089 444.157 242.682 431.819 265.996 428.032C276.043 426.399 292.78 427.047 302.084 429.428C316.998 433.245 330.338 441.793 337.276 451.978C344.057 461.932 346.966 470.606 349.995 489.906C351.189 497.519 352.489 505.164 352.882 506.895C355.156 516.897 359.583 524.892 365.067 528.907C373.779 535.283 388.78 535.68 403.536 529.924C406.041 528.947 408.215 528.271 408.368 528.424C408.903 528.955 401.473 533.93 396.23 536.548C389.177 540.071 383.568 541.434 376.115 541.434C362.6 541.434 351.379 534.558 342.016 520.539C340.174 517.78 336.032 509.516 332.813 502.176C322.928 479.628 318.046 472.759 306.568 465.242C296.579 458.701 283.697 457.53 274.006 462.282C261.276 468.523 257.724 484.791 266.842 495.101C270.465 499.198 277.223 502.732 282.749 503.419C293.086 504.705 301.97 496.841 301.97 486.404C301.97 479.627 299.365 475.76 292.808 472.801C283.852 468.76 274.226 473.483 274.272 481.897C274.292 485.484 275.854 487.737 279.45 489.364C281.757 490.408 281.811 490.491 279.929 490.1C271.712 488.396 269.787 478.49 276.394 471.913C284.326 464.018 300.729 467.502 306.362 478.279C308.728 482.805 309.003 491.82 306.94 497.264C302.322 509.448 288.859 515.855 275.201 512.368C265.903 509.994 262.117 507.424 250.906 495.876C231.425 475.809 223.862 471.92 195.777 467.536L190.395 466.696L196.519 461.525Z" />
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M49.6202 12.0031C114.678 90.9638 214.977 213.901 219.957 220.784C224.068 226.467 222.521 231.576 215.478 235.58C211.561 237.807 203.508 240.063 199.476 240.063C194.916 240.063 189.779 237.867 186.038 234.318C183.393 231.81 172.721 215.874 148.084 177.646C129.233 148.396 113.457 124.131 113.027 123.725C112.032 122.785 112.049 122.817 146.162 183.854C167.582 222.181 174.813 235.731 174.813 237.543C174.813 241.229 173.808 243.166 169.261 248.238C161.681 256.694 158.293 266.195 155.847 285.859C153.104 307.902 145.394 323.473 124.026 350.122C111.518 365.722 109.471 368.581 106.315 374.869C102.339 382.786 101.246 387.221 100.803 397.219C100.335 407.79 101.247 414.619 104.477 424.726C107.304 433.575 110.255 439.417 117.8 451.104C124.311 461.188 128.061 468.683 128.061 471.614C128.061 473.947 128.506 473.95 138.596 471.672C162.741 466.219 182.348 456.629 193.375 444.877C200.199 437.603 201.801 433.586 201.853 423.618C201.887 417.098 201.658 415.733 199.896 411.982C197.027 405.877 191.804 400.801 180.292 392.932C165.209 382.621 158.767 374.32 156.987 362.904C155.527 353.537 157.221 346.928 165.565 329.44C174.202 311.338 176.342 303.624 177.79 285.378C178.725 273.589 180.02 268.94 183.407 265.209C186.939 261.317 190.119 260 198.861 258.805C213.113 256.858 222.188 253.171 229.648 246.297C236.119 240.334 238.827 234.588 239.243 225.938L239.558 219.382L235.942 215.166C222.846 199.896 40.85 0 40.044 0C39.8719 0 44.1813 5.40178 49.6202 12.0031ZM135.412 409.18C138.373 403.937 136.8 397.195 131.847 393.902C127.167 390.79 119.897 392.256 119.897 396.311C119.897 397.548 120.582 398.449 122.124 399.243C124.72 400.579 124.909 402.081 122.866 405.152C120.797 408.262 120.964 410.996 123.337 412.854C127.162 415.849 132.576 414.202 135.412 409.18Z" />
+                    <path d="M248.552 262.244C241.862 264.299 235.358 271.39 233.344 278.826C232.116 283.362 232.813 291.319 234.653 293.776C237.625 297.745 240.499 298.791 248.282 298.736C263.518 298.63 276.764 292.095 278.304 283.925C279.567 277.229 273.749 267.948 265.736 263.874C261.601 261.772 252.807 260.938 248.552 262.244ZM266.364 276.172C268.714 272.834 267.686 269.225 263.69 266.785C256.08 262.138 244.571 265.983 244.571 273.173C244.571 276.752 250.572 280.656 256.074 280.656C259.735 280.656 264.746 278.473 266.364 276.172Z" />
+                </svg>
+            </a>
+            <!-- DexScreener -->
+            <a href="https://dexscreener.com/ethereum/0x53bd8cdba7d99980e55495fc3e368f1d024d412b" target="_blank" rel="noopener" aria-label="DexScreener" title="DexScreener">
+                <svg viewBox="0 0 252 300" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M151.818 106.866c9.177-4.576 20.854-11.312 32.545-20.541 2.465 5.119 2.735 9.586 1.465 13.193-.9 2.542-2.596 4.753-4.826 6.512-2.415 1.901-5.431 3.285-8.765 4.033-6.326 1.425-13.712.593-20.419-3.197m1.591 46.886l12.148 7.017c-24.804 13.902-31.547 39.716-39.557 64.859-8.009-25.143-14.753-50.957-39.556-64.859l12.148-7.017a5.95 5.95 0 003.84-5.845c-1.113-23.547 5.245-33.96 13.821-40.498 3.076-2.342 6.434-3.518 9.747-3.518s6.671 1.176 9.748 3.518c8.576 6.538 14.934 16.951 13.821 40.498a5.95 5.95 0 003.84 5.845zM126 0c14.042.377 28.119 3.103 40.336 8.406 8.46 3.677 16.354 8.534 23.502 14.342 3.228 2.622 5.886 5.155 8.814 8.071 7.897.273 19.438-8.5 24.796-16.709-9.221 30.23-51.299 65.929-80.43 79.589-.012-.005-.02-.012-.029-.018-5.228-3.992-11.108-5.988-16.989-5.988s-11.76 1.996-16.988 5.988c-.009.005-.017.014-.029.018-29.132-13.66-71.209-49.359-80.43-79.589 5.357 8.209 16.898 16.982 24.795 16.709 2.929-2.915 5.587-5.449 8.814-8.071C69.31 16.94 77.204 12.083 85.664 8.406 97.882 3.103 111.959.377 126 0m-25.818 106.866c-9.176-4.576-20.854-11.312-32.544-20.541-2.465 5.119-2.735 9.586-1.466 13.193.901 2.542 2.597 4.753 4.826 6.512 2.416 1.901 5.432 3.285 8.766 4.033 6.326 1.425 13.711.593 20.418-3.197"></path><path d="M197.167 75.016c6.436-6.495 12.107-13.684 16.667-20.099l2.316 4.359c7.456 14.917 11.33 29.774 11.33 46.494l-.016 26.532.14 13.754c.54 33.766 7.846 67.929 24.396 99.193l-34.627-27.922-24.501 39.759-25.74-24.231L126 299.604l-41.132-66.748-25.739 24.231-24.501-39.759L0 245.25c16.55-31.264 23.856-65.427 24.397-99.193l.14-13.754-.016-26.532c0-16.721 3.873-31.578 11.331-46.494l2.315-4.359c4.56 6.415 10.23 13.603 16.667 20.099l-2.01 4.175c-3.905 8.109-5.198 17.176-2.156 25.799 1.961 5.554 5.54 10.317 10.154 13.953 4.48 3.531 9.782 5.911 15.333 7.161 3.616.814 7.3 1.149 10.96 1.035-.854 4.841-1.227 9.862-1.251 14.978L53.2 160.984l25.206 14.129a41.926 41.926 0 015.734 3.869c20.781 18.658 33.275 73.855 41.861 100.816 8.587-26.961 21.08-82.158 41.862-100.816a41.865 41.865 0 015.734-3.869l25.206-14.129-32.665-18.866c-.024-5.116-.397-10.137-1.251-14.978 3.66.114 7.344-.221 10.96-1.035 5.551-1.25 10.854-3.63 15.333-7.161 4.613-3.636 8.193-8.399 10.153-13.953 3.043-8.623 1.749-17.689-2.155-25.799l-2.01-4.175z"></path></svg>
+            </a>
+            <!-- DexTools -->
+            <a href="https://www.dextools.io/app/en/ether/pair-explorer/0x53bd8cdba7d99980e55495fc3e368f1d024d412b" target="_blank" rel="noopener" aria-label="DexTools" title="DexTools">
+                <svg viewBox="0 -.058 754.779 867.058" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="m280.395 49.025c-51.649 26.905-93.905 49.672-93.896 50.598.023 2.39 123.959 65.156 128.358 65.003 2.001-.067 16.517-6.749 32.256-14.847l28.621-14.721 31.258 16.067 31.256 16.07 51.188-23.001c77.13-34.659 85.141-38.457 83.885-39.733-1.666-1.693-29.331-16.555-104.388-56.07-36.274-19.098-71.481-37.823-78.24-41.612-6.758-3.789-13.21-6.837-14.337-6.778s-44.311 22.12-95.961 49.024zm-226.532 117.306-53.766 27.772v121.886c0 67.038.706 121.885 1.572 121.885.863 0 27.316-11.467 58.783-25.482l57.213-25.482v-128.476l27.958 15.232a33224.294 33224.294 0 0 0 64.671 35.109l36.712 19.877 16.336-7.387a3822.03 3822.03 0 0 0 30.674-14.056c7.885-3.672 27.241-12.39 43.012-19.377 15.771-6.99 30.37-14.019 32.44-15.621 2.75-2.128-30.782-20.658-124.025-68.54-70.285-36.093-130.046-65.509-132.802-65.368s-29.206 12.752-58.778 28.028zm529.148 7.799c-36.618 16.531-66.604 30.717-66.638 31.526-.032.808 19.926 12.675 44.354 26.367 24.426 13.695 44.412 25.632 44.412 26.531 0 .897-21.615 11.37-48.03 23.278-26.419 11.905-93.194 42.061-148.393 67.014l-184.954 83.602c-46.525 21.032-88.462 39.989-93.193 42.132-95.03 43.019-121.15 54.956-124.737 57.005-3.607 2.063-4.424 14.048-5.066 74.201l-.766 71.744 48.08 24.498 48.079 24.497 66.669-30.088c36.669-16.547 66.669-30.953 66.669-32.014 0-1.058-6.776-5.473-15.054-9.815-8.282-4.342-25.378-13.954-37.995-21.364-12.616-7.411-25.196-14.21-27.958-15.112-2.761-.899-4.98-2.472-4.935-3.498.046-1.023 29.404-14.968 65.236-30.991 69.597-31.117 122.858-55.1 237.202-106.809a305577.39 305577.39 0 0 1 153.411-69.31c44.948-20.288 97.208-43.983 116.134-52.655l34.41-15.767.765-72.561.769-72.558-48.765-25.03c-26.822-13.765-49.748-24.994-50.95-24.953-1.201.038-32.141 13.595-68.756 30.13zm153.872 261.772c-7.186 3.51-21.38 10.082-31.542 14.603s-29.446 13.222-42.852 19.339l-24.374 11.117-.556 63.702c-.307 35.035-1.597 63.545-2.867 63.36-2.885-.429-48.567-23.857-94.487-48.463-33.143-17.757-35.225-18.463-43.013-14.606-4.502 2.231-31.413 14.3-59.801 26.825-28.389 12.523-52.541 23.587-53.677 24.589-1.133 1 56.002 31.967 126.97 68.819l129.029 67.003 55.119-28.513c30.312-15.68 56.088-29.983 57.275-31.782 2.672-4.045 2.443-242.93-.232-242.607-1.058.127-7.806 3.104-14.992 6.614zm-305.227 280.391a25013.26 25013.26 0 0 0 -28.675 12.349c-28.856 12.484-23.201 12.898-57.531-4.192-22.865-11.382-32.721-14.894-36.999-13.189-3.209 1.278-30.826 13.703-61.376 27.61-30.548 13.907-56.602 25.285-57.898 25.285-12.817 0 8.491 12.731 90.714 54.207l96.428 48.637 40.572-20.03c22.315-11.017 67.323-33.078 100.021-49.024 32.695-15.95 59.042-29.413 58.549-29.921-.497-.506-27.893-14.574-60.883-31.262l-59.982-30.338z" fill="currentColor" fill-rule="evenodd"/></svg>
+             </a>
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="disclaimer">
+            $ROCKET is a meme coin with no intrinsic value or expectation of financial return. There is no formal team or roadmap. The coin is completely useless and for entertainment purposes only. Always do your own research. Cryptocurrency may be unregulated in your jurisdiction. Past performance is not indicative of future results.
+        </p>
+        <p class="footer-copyright">&copy; 2026 ROCKET. All rights reserved.</p>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        // ===========================
+        // Mobile Menu
+        // ===========================
+        function toggleMenu() {
+            const menu = document.getElementById('nav-menu');
+            menu.classList.toggle('active');
+        }
+        function closeMenu() {
+            document.getElementById('nav-menu').classList.remove('active');
+        }
+
+        // ===========================
+        // Copy CA (iframe-safe)
+        // ===========================
+        function copyCA() {
+            const input = document.getElementById('ca-input');
+            const msg   = document.getElementById('copy-msg');
+            const ta    = document.createElement('textarea');
+            ta.value = input.value;
+            ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none;';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try {
+                document.execCommand('copy');
+                msg.classList.add('show');
+                setTimeout(() => msg.classList.remove('show'), 2200);
+            } catch (e) { console.error('Copy failed', e); }
+            document.body.removeChild(ta);
+        }
+
+        // ===========================
+        // Canvas Starfield — Deep Space
+        // ===========================
+        (function() {
+            const canvas = document.getElementById('starfield');
+            const ctx    = canvas.getContext('2d');
+            let W, H, stars = [];
+            const NUM = 500;
+            let speed = 0.45;
+
+            function resize() {
+                W = canvas.width  = window.innerWidth;
+                H = canvas.height = window.innerHeight;
+            }
+
+            // Deep space background gradient
+            function drawBg() {
+                const grad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H) * 0.8);
+                grad.addColorStop(0,   '#050d2e');
+                grad.addColorStop(0.5, '#020818');
+                grad.addColorStop(1,   '#000000');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, W, H);
+            }
+
+            class Star {
+                constructor() { this.reset(true); }
+                reset(init = false) {
+                    this.x  = (Math.random() - 0.5) * W * 2;
+                    this.y  = (Math.random() - 0.5) * H * 2;
+                    this.z  = init ? Math.random() * W : W;
+                    this.pz = this.z;
+                    const r = Math.random();
+                    this.type = r > 0.85 ? 'gold' : r > 0.70 ? 'blue' : 'white';
+                }
+                update() {
+                    this.z -= speed;
+                    if (this.z < 1) { this.reset(); }
+                }
+                draw() {
+                    const sx = (this.x / this.z) * W + W / 2;
+                    const sy = (this.y / this.z) * H + H / 2;
+                    const px = (this.x / this.pz) * W + W / 2;
+                    const py = (this.y / this.pz) * H + H / 2;
+                    this.pz  = this.z;
+                    const size   = (W / this.z) * 1.4;
+                    const alpha  = Math.min(1, 1 - this.z / W);
+                    const colors = {
+                        gold:  `rgba(255,200,80,${alpha})`,
+                        blue:  `rgba(120,180,255,${alpha})`,
+                        white: `rgba(220,230,255,${alpha})`,
+                    };
+                    ctx.beginPath();
+                    ctx.moveTo(px, py);
+                    ctx.lineTo(sx, sy);
+                    ctx.strokeStyle = colors[this.type];
+                    ctx.lineWidth   = size;
+                    ctx.stroke();
+                }
+            }
+
+            function init() {
+                stars = [];
+                for (let i = 0; i < NUM; i++) stars.push(new Star());
+            }
+
+            function animate() {
+                // Subtle trail fill — not pure black
+                ctx.fillStyle = 'rgba(2, 8, 24, 0.28)';
+                ctx.fillRect(0, 0, W, H);
+                stars.forEach(s => { s.update(); s.draw(); });
+                requestAnimationFrame(animate);
+            }
+
+            let scrollTimer;
+            window.addEventListener('scroll', () => {
+                speed = 2.2;
+                clearTimeout(scrollTimer);
+                scrollTimer = setTimeout(() => speed = 0.45, 120);
+            });
+
+            window.addEventListener('resize', () => { resize(); init(); });
+            resize();
+            drawBg();
+            init();
+            animate();
+        })();
+
+        // ===========================
+        // Scroll Reveal
+        // ===========================
+        (function() {
+            const els = document.querySelectorAll('.reveal');
+            const io  = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add('visible');
+                        io.unobserve(e.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            els.forEach(el => io.observe(el));
+        })();
+    </script>
+</body>
+</html>
